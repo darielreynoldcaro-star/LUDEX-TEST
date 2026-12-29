@@ -43,7 +43,7 @@ jobs:
             --exclude='TESTING_*.md'
 
           for file in \
-            index.html app.js account.js cloud.js config.js data.js styles.css \
+            index.html app.js account.js sync.js cloud.js config.js data.js styles.css \
             service-worker.js manifest.webmanifest admin.html \
             icons/icon-192-v2.png icons/icon-512-v2.png icons/apple-touch-icon-v2.png \
             assets/logo/helmet-mark.png assets/logo/ludex-logo.png; do
@@ -57,7 +57,7 @@ jobs:
           grep -Fq 'rpc/admin_stats' site/admin.html
           grep -Fq 'Resumen de registros' site/admin.html
           grep -Fq 'Activar perfil de creador' site/account.js
-          grep -Fq 'Cuentas LUDEX y copia segura de datos' site/app.js
+          grep -Fq 'Sincronización automática entre dispositivos, uso sin conexión y protección de datos locales.' site/app.js
           node --check site/app.js
           node --check site/account.js
           node --check site/cloud.js
@@ -72,7 +72,7 @@ jobs:
           NODE
           node --check /tmp/ludex-admin-inline.js
           echo 'Panel administrativo y estadísticas validados.'
-          grep -Fq 'ludex-shell-v094-test2' site/service-worker.js
+          grep -Fq 'ludex-shell-v094-sync1' site/service-worker.js
           sed -i 's/LUDEX 0.9.3 —/LUDEX 0.9.4 —/' site/manifest.webmanifest
 
       # Pages must first be enabled in repository Settings > Pages with source
