@@ -58,6 +58,10 @@ jobs:
           grep -Fq 'Resumen de registros' site/admin.html
           grep -Fq 'Activar perfil de creador' site/account.js
           grep -Fq 'rpc/ludex_sync_data' site/account.js
+          grep -Fq 'rpc/ludex_list_sync_history' site/account.js
+          grep -Fq 'rpc/ludex_restore_sync_revision' site/account.js
+          grep -Fq 'function acceptSnapshot(payload, revision)' site/sync.js
+          test -s source/LUDEX_SUPABASE_MIGRATION_0.9.4_SYNC_HISTORY.sql
           grep -Fq 'La sesión expiró' site/account.js
           grep -Fq 'ludex_sync_v1' site/sync.js
           grep -Fq 'Fallo de red en solicitud' site/cloud.js
@@ -86,7 +90,7 @@ jobs:
           NODE
           node --check /tmp/ludex-admin-inline.js
           echo 'Panel administrativo y estadísticas validados.'
-          grep -Fq 'ludex-shell-v094-sync3' site/service-worker.js
+          grep -Fq 'ludex-shell-v094-sync4' site/service-worker.js
           sed -i 's/LUDEX 0.9.3 —/LUDEX 0.9.4 —/' site/manifest.webmanifest
 
       # Pages must first be enabled in repository Settings > Pages with source
