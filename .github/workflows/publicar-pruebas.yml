@@ -63,6 +63,9 @@ jobs:
           grep -Fq 'No se pudo guardar el punto de control local' site/sync.js
           grep -Fq 'refreshPromise' site/account.js
           grep -Fq 'window.LUDEX_SYNC?.onLocalSave(db)' site/app.js
+          grep -Fq 'function ensureSyncIds()' site/app.js
+          grep -Fq "'items','sets'" site/sync.js
+          grep -Fq 'openBaseDb' site/sync.js
           test -s source/supabase/migrations/20261229052434_ludex_094_bidirectional_sync.sql
           grep -Fq 'Sincronización automática entre dispositivos, uso sin conexión y protección de datos locales.' site/app.js
           node --check site/app.js
