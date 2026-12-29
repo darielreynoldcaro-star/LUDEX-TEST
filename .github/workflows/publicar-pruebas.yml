@@ -60,7 +60,7 @@ jobs:
           grep -Fq 'rpc/ludex_sync_data' site/account.js
           grep -Fq 'refreshPromise' site/account.js
           grep -Fq 'window.LUDEX_SYNC?.onLocalSave(db)' site/app.js
-          test -s source/supabase/migrations/20261229065000_ludex_094_bidirectional_sync.sql
+          test -s source/supabase/migrations/20261229052434_ludex_094_bidirectional_sync.sql
           grep -Fq 'Sincronización automática entre dispositivos, uso sin conexión y protección de datos locales.' site/app.js
           node --check site/app.js
           node --check site/account.js
