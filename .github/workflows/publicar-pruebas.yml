@@ -83,7 +83,7 @@ jobs:
           NODE
           node --check /tmp/ludex-admin-inline.js
           echo 'Panel administrativo y estadísticas validados.'
-          grep -Fq 'ludex-shell-v094-sync1' site/service-worker.js
+          grep -Fq 'ludex-shell-v094-sync2' site/service-worker.js
           sed -i 's/LUDEX 0.9.3 —/LUDEX 0.9.4 —/' site/manifest.webmanifest
 
       # Pages must first be enabled in repository Settings > Pages with source
