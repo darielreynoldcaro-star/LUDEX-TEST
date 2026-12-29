@@ -59,10 +59,10 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('site/admin.html', 'utf8');
-          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
-            .map(match => match[1]).filter(source => source.trim());
-          if (!scripts.length) throw new Error('No se encontró JavaScript en admin.html');
-          fs.writeFileSync('/tmp/ludex-admin-inline.js', scripts[scripts.length - 1]);
+          const start = html.indexOf('<script>', html.indexOf('config.js'));
+          const end = html.indexOf('</script>', start);
+          if (start < 0 || end < 0) throw new Error('No se encontró el script del panel');
+          fs.writeFileSync('/tmp/ludex-admin-inline.js', html.slice(start + 8, end));
           NODE
           node --check /tmp/ludex-admin-inline.js
           grep -Fq 'ludex-shell-v094' site/service-worker.js
