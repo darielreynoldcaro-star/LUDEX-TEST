@@ -73,7 +73,7 @@ jobs:
           grep -Fq "'items','sets'" site/sync.js
           grep -Fq 'openBaseDb' site/sync.js
           test -s source/supabase/migrations/20261229052434_ludex_094_bidirectional_sync.sql
-          grep -Fq 'Sincronización automática entre dispositivos, uso sin conexión y protección de datos locales.' site/app.js
+          grep -Fq 'Sincronización automática, historial de 10 copias en la nube, restauración segura y uso sin conexión.' site/app.js
           node --check site/app.js
           node --check site/account.js
           node --check site/cloud.js
