@@ -1,0 +1,58 @@
+name: Publicar LUDEX de pruebas
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publicar-pruebas.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ludex-test-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código de la rama de pruebas
+        uses: actions/checkout@v4
+        with:
+          repository: darielreynoldcaro-star/LUDEX
+          ref: test/ludex-0.9.4-accounts
+          path: source
+
+      - name: Preparar sitio de pruebas
+        run: |
+          mkdir -p site
+          rsync -a source/ site/ \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='*.zip' \
+            --exclude='*.sql' \
+            --exclude='README.md' \
+            --exclude='TESTING_*.md'
+          test -s site/index.html
+          test -s site/app.js
+          test -s site/account.js
+          grep -q '0.9.4' site/app.js
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Cargar archivos del sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publicar sitio de pruebas
+        id: deployment
+        uses: actions/deploy-pages@v4
