@@ -57,9 +57,14 @@ jobs:
           grep -Fq 'rpc/admin_stats' site/admin.html
           grep -Fq 'Resumen de registros' site/admin.html
           grep -Fq 'Activar perfil de creador' site/account.js
+          grep -Fq 'rpc/ludex_sync_data' site/account.js
+          grep -Fq 'refreshPromise' site/account.js
+          grep -Fq 'window.LUDEX_SYNC?.onLocalSave(db)' site/app.js
+          test -s source/supabase/migrations/20261229065000_ludex_094_bidirectional_sync.sql
           grep -Fq 'Sincronización automática entre dispositivos, uso sin conexión y protección de datos locales.' site/app.js
           node --check site/app.js
           node --check site/account.js
+          node --check site/sync.js
           node --check site/cloud.js
           node --check site/service-worker.js
           node - <<'NODE'
