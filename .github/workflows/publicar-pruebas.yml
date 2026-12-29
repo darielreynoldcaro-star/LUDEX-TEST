@@ -58,6 +58,9 @@ jobs:
           grep -Fq 'Resumen de registros' site/admin.html
           grep -Fq 'Activar perfil de creador' site/account.js
           grep -Fq 'rpc/ludex_sync_data' site/account.js
+          grep -Fq 'La sesión expiró' site/account.js
+          grep -Fq 'ludex_sync_v1' site/sync.js
+          grep -Fq 'No se pudo guardar el punto de control local' site/sync.js
           grep -Fq 'refreshPromise' site/account.js
           grep -Fq 'window.LUDEX_SYNC?.onLocalSave(db)' site/app.js
           test -s source/supabase/migrations/20261229052434_ludex_094_bidirectional_sync.sql
