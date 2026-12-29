@@ -60,6 +60,8 @@ jobs:
           grep -Fq 'rpc/ludex_sync_data' site/account.js
           grep -Fq 'La sesión expiró' site/account.js
           grep -Fq 'ludex_sync_v1' site/sync.js
+          grep -Fq 'Fallo de red en solicitud' site/cloud.js
+          grep -Fq 'parsed.host + parsed.pathname' site/cloud.js
           grep -Fq 'No se pudo guardar el punto de control local' site/sync.js
           grep -Fq 'refreshPromise' site/account.js
           grep -Fq 'window.LUDEX_SYNC?.onLocalSave(db)' site/app.js
@@ -70,6 +72,7 @@ jobs:
           grep -Fq 'Sincronización automática entre dispositivos, uso sin conexión y protección de datos locales.' site/app.js
           node --check site/app.js
           node --check site/account.js
+          node --check site/cloud.js
           node --check site/sync.js
           node --check site/cloud.js
           node --check site/service-worker.js
@@ -83,7 +86,7 @@ jobs:
           NODE
           node --check /tmp/ludex-admin-inline.js
           echo 'Panel administrativo y estadísticas validados.'
-          grep -Fq 'ludex-shell-v094-sync2' site/service-worker.js
+          grep -Fq 'ludex-shell-v094-sync3' site/service-worker.js
           sed -i 's/LUDEX 0.9.3 —/LUDEX 0.9.4 —/' site/manifest.webmanifest
 
       # Pages must first be enabled in repository Settings > Pages with source
