@@ -56,3 +56,5 @@ jobs:
       - name: Publicar sitio de pruebas
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Actualizado para activar el primer despliegue de pruebas.
