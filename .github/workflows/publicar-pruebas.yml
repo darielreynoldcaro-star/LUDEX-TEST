@@ -56,6 +56,12 @@ jobs:
           grep -Fq '"scope": "./"' site/manifest.webmanifest
           grep -Fq 'rpc/admin_stats' site/admin.html
           grep -Fq 'Resumen de registros' site/admin.html
+          grep -Fq 'Activar perfil de creador' site/account.js
+          grep -Fq 'Cuentas LUDEX y copia segura de datos' site/app.js
+          node --check site/app.js
+          node --check site/account.js
+          node --check site/cloud.js
+          node --check site/service-worker.js
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('site/admin.html', 'utf8');
