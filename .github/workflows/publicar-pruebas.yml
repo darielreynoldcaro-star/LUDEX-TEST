@@ -1,4 +1,4 @@
-name: Publicar LUDEX 0.9.12 de pruebas · rediseño deportivo
+name: Publicar LUDEX 0.9.13 de pruebas · rediseño deportivo
 
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
           ref: work/ludex-0.9.11-redesign
           path: source
 
-      - name: Preparar y validar LUDEX 0.9.12
+      - name: Preparar y validar LUDEX 0.9.13
         run: |
           set -euo pipefail
           mkdir -p site
@@ -69,9 +69,9 @@ jobs:
           admin = Path("site/admin.html").read_text(encoding="utf-8")
 
           checks = {
-              "app version 0.9.12": 'VER = "0.9.12"' in app,
-              "manifest version 0.9.12": "0.9.12" in manifest,
-              "service worker cache v0912 fix2": 'const CACHE_NAME = "ludex-shell-v0912-fix2";' in sw,
+              "app version 0.9.13": 'VER = "0.9.13"' in app,
+              "manifest version 0.9.13": "0.9.13" in manifest,
+              "service worker cache v0912 fix2": 'const CACHE_NAME = "ludex-shell-v0913-fix1";' in sw,
               "market tab": 'data-rt="market"' in html and 'id="rt-market"' in html,
               "market root": 'id="market-root"' in html,
               "market script and css": 'src="marketplace.js"' in html and 'href="marketplace.css"' in html,
@@ -79,7 +79,10 @@ jobs:
               "Liquid Glass navigation": "backdrop-filter:blur(30px)" in css,
               "market browse API": "ludex_market_browse" in market,
               "resilient market loading": "Promise.allSettled" in market,
-              "scroll-to-top navigation": "function scrollAppTop()" in app,
+              "market paints before network": "Pintar la estructura antes de consultar la red" in market,
+              "account requests have timeout": "12000" in Path("site/account.js").read_text(encoding="utf-8"),
+              "previous offline cache retained": "previous.slice(1)" in sw,
+              "no forced scroll-to-top navigation": "scrollAppTop()" not in app,
               "safe health panel": "LUDEX health panel render failed" in app,
               "admin copy error report": "async function copyErrorReport" in admin and "Copiar fallo" in admin,
               "market purchase API": "ludex_purchase_routine" in market,
@@ -93,7 +96,7 @@ jobs:
           if not scripts:
               raise SystemExit("No se encontró el JavaScript del panel administrativo.")
           Path("/tmp/ludex-admin-inline.js").write_text(scripts[-1], encoding="utf-8")
-          print("LUDEX 0.9.12, Mercado y rediseño deportivo verificados.")
+          print("LUDEX 0.9.13, Mercado y rediseño deportivo verificados.")
           PY
 
           node --check site/app.js
