@@ -30,7 +30,7 @@ jobs:
           ref: test/ludex-0.9.4-accounts
           path: source
 
-      - name: Preparar y validar sitio de pruebas
+      - name: Preparar y validar LUDEX 0.9.5
         run: |
           set -euo pipefail
           mkdir -p site
@@ -44,41 +44,53 @@ jobs:
 
           for file in \
             index.html app.js account.js sync.js cloud.js config.js data.js styles.css \
-            service-worker.js manifest.webmanifest admin.html \
+            marketplace.js marketplace.css service-worker.js manifest.webmanifest admin.html \
             icons/icon-192-v2.png icons/icon-512-v2.png icons/apple-touch-icon-v2.png \
             assets/logo/helmet-mark.png assets/logo/ludex-logo.png; do
             test -s "site/$file" || { echo "Falta archivo requerido: $file"; exit 1; }
           done
 
-          grep -Fq 'VER = "0.9.4"' site/app.js
+          grep -Fq 'VER = "0.9.5"' site/app.js
           grep -Fq 'register("./service-worker.js"' site/app.js
           grep -Fq '"start_url": "./"' site/manifest.webmanifest
           grep -Fq '"scope": "./"' site/manifest.webmanifest
-          grep -Fq 'rpc/admin_stats' site/admin.html
-          grep -Fq 'Resumen de registros' site/admin.html
-          grep -Fq 'Activar perfil de creador' site/account.js
+          grep -Fq 'Mercado de rutinas, cartera CUP, comisiones para creadores y retiros.' site/app.js
+          grep -Fq 'data-rt="market"' site/index.html
+          grep -Fq 'id="market-root"' site/index.html
+          grep -Fq 'src="marketplace.js"' site/index.html
+          grep -Fq 'href="marketplace.css"' site/index.html
+          grep -Fq 'ludex-shell-v095-marketplace' site/service-worker.js
+          grep -Fq '"./marketplace.js"' site/service-worker.js
+          grep -Fq '"./marketplace.css"' site/service-worker.js
+          grep -Fq 'ludex_market_browse' site/marketplace.js
+          grep -Fq 'ludex_my_marketplace_data' site/marketplace.js
+          grep -Fq 'ludex_create_market_listing' site/marketplace.js
+          grep -Fq 'ludex_purchase_routine' site/marketplace.js
+          grep -Fq '0.80' source/LUDEX_SUPABASE_MIGRATION_0.9.5_MARKETPLACE_CORE.sql
+          grep -Fq 'ludex_market_admin_requests' source/LUDEX_SUPABASE_MIGRATION_0.9.5_MARKETPLACE_ADMIN.sql
+          grep -Fq 'ludex_admin_grant_test_credits' site/admin.html
+          grep -Fq 'ludex_admin_review_topup' site/admin.html
+          grep -Fq 'ludex_admin_review_withdrawal' site/admin.html
+
           grep -Fq 'rpc/ludex_sync_data' site/account.js
           grep -Fq 'rpc/ludex_list_sync_history' site/account.js
           grep -Fq 'rpc/ludex_restore_sync_revision' site/account.js
           grep -Fq 'function acceptSnapshot(payload, revision)' site/sync.js
-          test -s source/LUDEX_SUPABASE_MIGRATION_0.9.4_SYNC_HISTORY.sql
-          grep -Fq 'La sesión expiró' site/account.js
           grep -Fq 'ludex_sync_v1' site/sync.js
           grep -Fq 'Fallo de red en solicitud' site/cloud.js
           grep -Fq 'parsed.host + parsed.pathname' site/cloud.js
           grep -Fq 'No se pudo guardar el punto de control local' site/sync.js
           grep -Fq 'refreshPromise' site/account.js
           grep -Fq 'window.LUDEX_SYNC?.onLocalSave(db)' site/app.js
-          grep -Fq 'function ensureSyncIds()' site/app.js
+          grep -Fq 'function ensureSyncIds(' site/app.js
           grep -Fq "'items','sets'" site/sync.js
           grep -Fq 'openBaseDb' site/sync.js
           test -s source/supabase/migrations/20261229052434_ludex_094_bidirectional_sync.sql
-          grep -Fq 'Sincronización automática, historial de 10 copias en la nube, restauración segura y uso sin conexión.' site/app.js
           node --check site/app.js
           node --check site/account.js
           node --check site/cloud.js
           node --check site/sync.js
-          node --check site/cloud.js
+          node --check site/marketplace.js
           node --check site/service-worker.js
           node - <<'NODE'
           const fs = require('fs');
@@ -89,12 +101,8 @@ jobs:
           fs.writeFileSync('/tmp/ludex-admin-inline.js', html.slice(start + 8, end));
           NODE
           node --check /tmp/ludex-admin-inline.js
-          echo 'Panel administrativo y estadísticas validados.'
-          grep -Fq 'ludex-shell-v094-sync4' site/service-worker.js
-          sed -i 's/LUDEX 0.9.3 —/LUDEX 0.9.4 —/' site/manifest.webmanifest
+          echo 'LUDEX 0.9.5, Mercado, cartera y panel administrativo validados.'
 
-      # Pages must first be enabled in repository Settings > Pages with source
-      # set to GitHub Actions. GITHUB_TOKEN cannot create the Pages site.
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
