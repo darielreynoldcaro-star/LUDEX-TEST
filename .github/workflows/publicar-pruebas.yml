@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/publicar-pruebas.yml"
 
+# La candidata incluye el ajuste de anchura de la barra inferior.
 permissions:
   contents: read
   pages: write
