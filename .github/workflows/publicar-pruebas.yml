@@ -1,4 +1,4 @@
-name: Publicar LUDEX 0.9.8 de pruebas · barra inferior más compacta
+name: Publicar LUDEX 0.9.9 de pruebas · barra inferior más compacta
 
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
           ref: test/ludex-0.9.4-accounts
           path: source
 
-      - name: Preparar y validar LUDEX 0.9.8
+      - name: Preparar y validar LUDEX 0.9.9
         run: |
           set -euo pipefail
           mkdir -p site
@@ -69,9 +69,9 @@ jobs:
           admin = Path("site/admin.html").read_text(encoding="utf-8")
 
           checks = {
-              "app version 0.9.8": 'VER = "0.9.8"' in app,
-              "manifest version 0.9.8": "0.9.8" in manifest,
-              "service worker cache v098": 'const CACHE_NAME = "ludex-shell-v098";' in sw,
+              "app version 0.9.9": 'VER = "0.9.9"' in app,
+              "manifest version 0.9.9": "0.9.9" in manifest,
+              "service worker cache v099": 'const CACHE_NAME = "ludex-shell-v099";' in sw,
               "market tab": 'data-rt="market"' in html and 'id="rt-market"' in html,
               "market root": 'id="market-root"' in html,
               "market script and css": 'src="marketplace.js"' in html and 'href="marketplace.css"' in html,
@@ -89,7 +89,7 @@ jobs:
           if not scripts:
               raise SystemExit("No se encontró el JavaScript del panel administrativo.")
           Path("/tmp/ludex-admin-inline.js").write_text(scripts[-1], encoding="utf-8")
-          print("LUDEX 0.9.8, Mercado y renovación visual verificados.")
+          print("LUDEX 0.9.9, Mercado y renovación visual verificados.")
           PY
 
           node --check site/app.js
