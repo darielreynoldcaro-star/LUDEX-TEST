@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: darielreynoldcaro-star/LUDEX
-          ref: work/ludex-0.9.12-redesign
+          ref: work/ludex-0.9.11-redesign
           path: source
 
       - name: Preparar y validar LUDEX 0.9.12
@@ -71,7 +71,7 @@ jobs:
           checks = {
               "app version 0.9.12": 'VER = "0.9.12"' in app,
               "manifest version 0.9.12": "0.9.12" in manifest,
-              "service worker cache v0912 fix1": 'const CACHE_NAME = "ludex-shell-v0912-fix2";' in sw,
+              "service worker cache v0912 fix2": 'const CACHE_NAME = "ludex-shell-v0912-fix2";' in sw,
               "market tab": 'data-rt="market"' in html and 'id="rt-market"' in html,
               "market root": 'id="market-root"' in html,
               "market script and css": 'src="marketplace.js"' in html and 'href="marketplace.css"' in html,
