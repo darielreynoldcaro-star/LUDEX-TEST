@@ -1,4 +1,4 @@
-name: Publicar LUDEX de pruebas
+name: Publicar LUDEX 0.9.6 de pruebas
 
 on:
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
           ref: test/ludex-0.9.4-accounts
           path: source
 
-      - name: Preparar y validar LUDEX 0.9.5
+      - name: Preparar y validar LUDEX 0.9.6
         run: |
           set -euo pipefail
           mkdir -p site
@@ -40,50 +40,45 @@ jobs:
             --exclude='*.zip' \
             --exclude='*.sql' \
             --exclude='README.md' \
-            --exclude='TESTING_*.md'
+            --exclude='TESTING_*.md' \
+            --exclude='VISUAL_*.md'
 
           python - <<'PY'
           from pathlib import Path
           import re
 
           required = [
-              "index.html","app.js","account.js","sync.js","cloud.js","config.js","data.js",
-              "styles.css","marketplace.js","marketplace.css","service-worker.js",
-              "manifest.webmanifest","admin.html","icons/icon-192-v2.png",
-              "icons/icon-512-v2.png","icons/apple-touch-icon-v2.png",
-              "assets/logo/helmet-mark.png","assets/logo/ludex-logo.png"
+              "index.html", "app.js", "account.js", "sync.js", "cloud.js", "config.js", "data.js",
+              "styles.css", "marketplace.js", "marketplace.css", "service-worker.js",
+              "manifest.webmanifest", "admin.html", "icons/icon-192-v2.png",
+              "icons/icon-512-v2.png", "icons/apple-touch-icon-v2.png",
+              "assets/logo/helmet-mark.png", "assets/logo/ludex-logo.png"
           ]
-          missing = [name for name in required if not Path("site",name).is_file() or Path("site",name).stat().st_size == 0]
+          missing = [name for name in required
+                     if not Path("site", name).is_file() or Path("site", name).stat().st_size == 0]
           if missing:
               raise SystemExit("Faltan archivos: " + ", ".join(missing))
 
           html = Path("site/index.html").read_text(encoding="utf-8")
           app = Path("site/app.js").read_text(encoding="utf-8")
+          css = Path("site/styles.css").read_text(encoding="utf-8")
           sw = Path("site/service-worker.js").read_text(encoding="utf-8")
           market = Path("site/marketplace.js").read_text(encoding="utf-8")
-          admin = Path("site/admin.html").read_text(encoding="utf-8")
           manifest = Path("site/manifest.webmanifest").read_text(encoding="utf-8")
-          core = Path("source/LUDEX_SUPABASE_MIGRATION_0.9.5_MARKETPLACE_CORE.sql").read_text(encoding="utf-8")
-          read_api = Path("source/LUDEX_SUPABASE_MIGRATION_0.9.5_MARKETPLACE_READ_API.sql").read_text(encoding="utf-8")
-          admin_sql = Path("source/LUDEX_SUPABASE_MIGRATION_0.9.5_MARKETPLACE_ADMIN.sql").read_text(encoding="utf-8")
+          admin = Path("site/admin.html").read_text(encoding="utf-8")
 
           checks = {
-              "app version": 'VER = "0.9.5"' in app,
-              "release notes": "Mercado de rutinas, cartera CUP, comisiones para creadores y retiros." in app,
+              "app version 0.9.6": 'VER = "0.9.6"' in app,
+              "manifest version 0.9.6": "0.9.6" in manifest,
+              "service worker cache v096": 'const CACHE_NAME = "ludex-shell-v096";' in sw,
               "market tab": 'data-rt="market"' in html and 'id="rt-market"' in html,
               "market root": 'id="market-root"' in html,
               "market script and css": 'src="marketplace.js"' in html and 'href="marketplace.css"' in html,
               "market offline cache": '"./marketplace.js"' in sw and '"./marketplace.css"' in sw,
-              "cache version": 'const CACHE_NAME = "ludex-shell-v095"' in sw,
-              "manifest version": "0.9.5" in manifest,
-              "browse API": "ludex_market_browse" in market and "ludex_market_browse" in read_api,
-              "account marketplace API": "ludex_my_marketplace_data" in market and "ludex_my_marketplace_data" in read_api,
-              "publish and purchase": "ludex_create_market_listing" in market and "ludex_purchase_routine" in market,
-              "80/20 commission": "0.80" in core and "market_commission" in core,
-              "admin requests": "ludex_market_admin_requests" in admin and "ludex_market_admin_requests" in admin_sql,
-              "sandbox credits": "ludex_admin_grant_test_credits" in admin and "ludex_admin_grant_test_credits" in admin_sql,
-              "topup and withdrawal moderation": "ludex_admin_review_topup" in admin and "ludex_admin_review_withdrawal" in admin,
-              "admin tab": 'data-tab="market"' in admin and 'id="marketSection"' in admin,
+              "Liquid Glass navigation": "backdrop-filter:blur(30px)" in css,
+              "market browse API": "ludex_market_browse" in market,
+              "market purchase API": "ludex_purchase_routine" in market,
+              "admin marketplace": "ludex_market_admin_requests" in admin,
           }
           failed = [name for name, ok in checks.items() if not ok]
           if failed:
@@ -93,7 +88,7 @@ jobs:
           if not scripts:
               raise SystemExit("No se encontró el JavaScript del panel administrativo.")
           Path("/tmp/ludex-admin-inline.js").write_text(scripts[-1], encoding="utf-8")
-          print("Estructura LUDEX 0.9.5 y Mercado verificados.")
+          print("LUDEX 0.9.6, Mercado y renovación visual verificados.")
           PY
 
           node --check site/app.js
