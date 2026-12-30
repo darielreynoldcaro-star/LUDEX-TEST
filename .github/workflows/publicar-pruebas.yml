@@ -1,4 +1,4 @@
-name: Publicar LUDEX 0.9.8 de pruebas
+name: Publicar LUDEX 0.9.8 de pruebas · barra inferior más compacta
 
 on:
   workflow_dispatch:
