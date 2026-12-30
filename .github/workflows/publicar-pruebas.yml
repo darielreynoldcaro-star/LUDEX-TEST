@@ -59,7 +59,7 @@ jobs:
           grep -Fq 'id="market-root"' site/index.html
           grep -Fq 'src="marketplace.js"' site/index.html
           grep -Fq 'href="marketplace.css"' site/index.html
-          grep -Fq 'ludex-shell-v095-marketplace' site/service-worker.js
+          grep -Fq 'const CACHE_NAME = "ludex-shell-v095"' site/service-worker.js
           grep -Fq '"./marketplace.js"' site/service-worker.js
           grep -Fq '"./marketplace.css"' site/service-worker.js
           grep -Fq 'ludex_market_browse' site/marketplace.js
