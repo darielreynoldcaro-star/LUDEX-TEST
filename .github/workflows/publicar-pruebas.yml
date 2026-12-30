@@ -71,13 +71,15 @@ jobs:
           checks = {
               "app version 0.9.11": 'VER = "0.9.11"' in app,
               "manifest version 0.9.11": "0.9.11" in manifest,
-              "service worker cache v0910": 'const CACHE_NAME = "ludex-shell-v0911";' in sw,
+              "service worker cache v0911 fix1": 'const CACHE_NAME = "ludex-shell-v0911-fix1";' in sw,
               "market tab": 'data-rt="market"' in html and 'id="rt-market"' in html,
               "market root": 'id="market-root"' in html,
               "market script and css": 'src="marketplace.js"' in html and 'href="marketplace.css"' in html,
               "market offline cache": '"./marketplace.js"' in sw and '"./marketplace.css"' in sw,
               "Liquid Glass navigation": "backdrop-filter:blur(30px)" in css,
               "market browse API": "ludex_market_browse" in market,
+              "resilient market loading": "Promise.allSettled" in market,
+              "scroll-to-top navigation": "function scrollAppTop()" in app,
               "market purchase API": "ludex_purchase_routine" in market,
               "admin marketplace": "ludex_market_admin_requests" in admin,
           }
